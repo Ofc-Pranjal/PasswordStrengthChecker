@@ -1,0 +1,20 @@
+{
+  "name": "password-strength-checker",
+  "version": "1.0.0",
+  "description": "A comprehensive password strength checker library and demo web application.",
+  "main": "src/checker.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [
+    "password",
+    "strength",
+    "security",
+    "checker"
+  ],
+  "author": "Antigravity Pair Programmer",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

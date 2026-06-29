@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShieldGuard | Secure Password Strength Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-decorations">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <h1>ShieldGuard</h1>
+      </div>
+      <p class="subtitle">Evaluate and generate cryptographically secure passwords instantly.</p>
+    </header>
+
+    <div class="grid-layout">
+      <!-- Checker Card -->
+      <section class="glass-card checker-card">
+        <h2 class="card-title">Analyze Strength</h2>
+        
+        <div class="input-wrapper">
+          <label for="password-input" class="input-label">Enter Password</label>
+          <div class="input-field-container">
+            <input type="password" id="password-input" placeholder="Type a password..." autocomplete="off" spellcheck="false">
+            <button type="button" id="toggle-password" aria-label="Toggle Password Visibility">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-icon eye-off">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+            <button type="button" id="copy-password" aria-label="Copy Password">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="copy-icon">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span class="tooltip">Copied!</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Rating Meter -->
+        <div class="meter-section">
+          <div class="meter-info">
+            <span class="rating-label">Rating: <strong id="rating-text">Weak</strong></span>
+            <span class="score-label"><span id="score-text">0</span> / 7 points</span>
+          </div>
+          <div class="progress-bar-wrapper">
+            <div id="progress-bar" class="progress-bar width-0"></div>
+          </div>
+        </div>
+
+        <!-- Feedback Messages -->
+        <div class="feedback-section">
+          <h3 class="section-title">Suggestions</h3>
+          <ul id="feedback-list" class="feedback-list">
+            <li class="info-msg">Enter a password to check its strength.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Checklist & Generator Card -->
+      <div class="side-column">
+        <!-- Criteria Checklist -->
+        <section class="glass-card checklist-card">
+          <h2 class="card-title">Security Checklist</h2>
+          <div class="criteria-list">
+            <div class="criterion-item" id="crit-length8">
+              <span class="status-indicator"></span>
+              <span class="criterion-name">At least 8 characters (+1)</span>
+            </div>
+            <div class="criterion-item" id="crit-length12">
+              <span class="status-indicator"></span>
+              <span class="criterion-name">At least 12 characters (+2 total)</span>
+            </div>
+            <div class="criterion-item" id="crit-uppercase">
+              <span class="status-indicator"></span>
+              <span class="criterion-name">Uppercase letter (A-Z) (+1)</span>
+            </div>
+            <div class="criterion-item" id="crit-lowercase">
+              <span class="status-indicator"></span>
+              <span class="criterion-name">Lowercase letter (a-z) (+1)</span>
+            </div>
+            <div class="criterion-item" id="crit-number">
+              <span class="status-indicator"></span>
+              <span class="criterion-name">Number (0-9) (+1)</span>
+            </div>
+            <div class="criterion-item" id="crit-special">
+              <span class="status-indicator"></span>
+              <span class="criterion-name">Special Character (+1)</span>
+            </div>
+            <div class="criterion-item" id="crit-notcommon">
+              <span class="status-indicator"></span>
+              <span class="criterion-name">Not in common passwords list (+1)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Password Generator -->
+        <section class="glass-card generator-card">
+          <h2 class="card-title">Password Generator</h2>
+          
+          <div class="gen-setting">
+            <div class="setting-header">
+              <label for="length-slider">Length: <strong id="length-val">16</strong></label>
+            </div>
+            <input type="range" id="length-slider" min="6" max="32" value="16" class="custom-slider">
+          </div>
+
+          <div class="checkbox-grid">
+            <label class="checkbox-container">
+              <input type="checkbox" id="gen-upper" checked>
+              <span class="checkbox-checkmark"></span>
+              Uppercase
+            </label>
+            <label class="checkbox-container">
+              <input type="checkbox" id="gen-lower" checked>
+              <span class="checkbox-checkmark"></span>
+              Lowercase
+            </label>
+            <label class="checkbox-container">
+              <input type="checkbox" id="gen-numbers" checked>
+              <span class="checkbox-checkmark"></span>
+              Numbers
+            </label>
+            <label class="checkbox-container">
+              <input type="checkbox" id="gen-symbols" checked>
+              <span class="checkbox-checkmark"></span>
+              Symbols
+            </label>
+          </div>
+
+          <button type="button" id="generate-btn" class="primary-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+            </svg>
+            Generate & Evaluate
+          </button>
+        </section>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <p>Secure client-side evaluation. Your password is never sent to any server.</p>
+    </footer>
+  </main>
+
+  <!-- Load library scripts -->
+  <script src="src/common_passwords.js"></script>
+  <script src="src/checker.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
